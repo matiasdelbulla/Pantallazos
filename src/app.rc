@@ -1,0 +1,33 @@
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+#pragma code_page(65001)
+IDI_APP ICON "app.ico"
+IDR_CLICK WAVE "click.wav"
+IDR_F1 RCDATA "f_texto.ttf"
+IDR_F2 RCDATA "f_negrita.ttf"
+IDR_F3 RCDATA "f_titulo.ttf"
+IDR_F4 RCDATA "f_cursiva.ttf"
+1 RT_MANIFEST "app.manifest"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION VER_NUM
+PRODUCTVERSION VER_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "0c0a04b0"
+  BEGIN
+   VALUE "FileDescription", "Pantallazos"
+   VALUE "ProductName", "Pantallazos"
+   VALUE "FileVersion", VER_STR
+   VALUE "ProductVersion", VER_STR
+   VALUE "OriginalFilename", "Pantallazos.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0c0a, 1200
+ END
+END

@@ -1,0 +1,26 @@
+name: Publicar versión
+# Al cambiar src/version.h en main se compila el instalador y se publica.
+# Los programas ya instalados descargan esa versión solos.
+on:
+  push:
+    branches: [main]
+    paths: ['src/version.h', '.github/workflows/publicar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar herramientas
+        run: sudo apt-get update -q && sudo apt-get install -yq nsis g++-mingw-w64-x86-64-posix cmake nasm
+      - name: Compilar
+        run: ./compilar.sh
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/.*VER_STR "\(.*\)".*/\1/p' src/version.h)
+          if gh release view "v$V" >/dev/null 2>&1; then echo "La versión $V ya está publicada"; exit 0; fi
+          gh release create "v$V" Instalar-Pantallazos.exe --target "$GITHUB_SHA" --title "Pantallazos $V" --notes-file NOVEDADES.md
