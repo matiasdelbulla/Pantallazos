@@ -1,4 +1,4 @@
-## Pantallazos 1.1.0
+## Pantallazos 1.1.1
 
 - Nuevo diseño oscuro con naranja, en la ventana, las notificaciones y el instalador.
 - El programa se actualiza solo desde GitHub.

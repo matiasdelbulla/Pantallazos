@@ -906,7 +906,7 @@ static bool captureMsg(const MSG& m) {
 
 // ---------------------------------------------------------------- actualizaciones desde GitHub
 #ifndef UPD_API
-#define UPD_API L"https://api.github.com/repos/matiasdelbulla/Pantallazos/releases/latest"
+#define UPD_API L"https://github.com/matiasdelbulla/Pantallazos/releases/latest/download/version.json" // sin limite de consultas, a diferencia de la API
 #define UPD_PREFIX "https://github.com/matiasdelbulla/Pantallazos/releases/download/"
 #endif
 static const char* UPD_ASSET = "Instalar-Pantallazos.exe";
@@ -928,7 +928,7 @@ static bool httpGet(const wchar_t* url, std::string& out, DWORD& status, size_t 
     WinHttpSetTimeouts(s, 10000, 10000, 15000, 20000);
     HINTERNET c = WinHttpConnect(s, host, u.nPort, 0);
     HINTERNET r = c ? WinHttpOpenRequest(c, L"GET", path, nullptr, nullptr, nullptr, u.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0) : nullptr;
-    if (r && WinHttpSendRequest(r, L"Accept: application/vnd.github+json, application/octet-stream\r\n", (DWORD)-1, nullptr, 0, 0, 0) && WinHttpReceiveResponse(r, nullptr)) {
+    if (r && WinHttpSendRequest(r, L"Accept: */*\r\nCache-Control: no-cache\r\n", (DWORD)-1, nullptr, 0, 0, 0) && WinHttpReceiveResponse(r, nullptr)) {
         DWORD n = sizeof status, len = 0, ln = sizeof len;
         WinHttpQueryHeaders(r, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, nullptr, &status, &n, nullptr);
         WinHttpQueryHeaders(r, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, nullptr, &len, &ln, nullptr);

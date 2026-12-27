@@ -23,4 +23,7 @@ jobs:
         run: |
           V=$(sed -n 's/.*VER_STR "\(.*\)".*/\1/p' src/version.h)
           if gh release view "v$V" >/dev/null 2>&1; then echo "La versión $V ya está publicada"; exit 0; fi
-          gh release create "v$V" Instalar-Pantallazos.exe --target "$GITHUB_SHA" --title "Pantallazos $V" --notes-file NOVEDADES.md
+          H=$(sha256sum Instalar-Pantallazos.exe | cut -d' ' -f1)
+          U="https://github.com/$GITHUB_REPOSITORY/releases/download/v$V/Instalar-Pantallazos.exe"
+          printf '{"tag_name":"v%s","assets":[{"name":"Instalar-Pantallazos.exe","digest":"sha256:%s","browser_download_url":"%s"}]}\n' "$V" "$H" "$U" > version.json
+          gh release create "v$V" Instalar-Pantallazos.exe version.json --target "$GITHUB_SHA" --title "Pantallazos $V" --notes-file NOVEDADES.md
